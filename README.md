@@ -28,9 +28,9 @@ Google Flow Music（Lyria 4）を用いた **「純粋なサックス四重奏�
 
 | # | 曲名 / 内容 | 生成手法・特徴 | ダウンロード |
 | :--- | :--- | :--- | :--- |
-| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | タイムスタンプ指定による一発生成（ドラム・ピアノ・ベース入り） | [Download MP3](./music/01-city-twilight-step1-with-rhythm.mp3) |
-| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | 編集コマンド（`Remove ... Keep only ...`）で伴奏を除去した純粋なサックス四重奏 | [Download MP3](./music/02-city-twilight-step2-pure-sax-quartet.mp3) |
-| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | 得意分野の実証：一発生成による80年代シティポップ（爽やかな男性ボーカル＋バンド編成） | [Download MP3](./music/03-coastal-drive-80s-citypop-vocal.mp3) |
+| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | タイムスタンプ指定による一発生成（ドラム・ピアノ・ベース入り） | [Download MP3](./music/city-twilight-step1-with-rhythm.mp3) |
+| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | 編集コマンド（`Remove ... Keep only ...`）で伴奏を除去した純粋なサックス四重奏 | [Download MP3](./music/city-twilight-step2-pure-sax-quartet.mp3) |
+| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | 得意分野の実証：一発生成による80年代シティポップ（爽やかな男性ボーカル＋バンド編成） | [Download MP3](./music/coastal-drive-80s-citypop-vocal.mp3) |
 
 ---
 
