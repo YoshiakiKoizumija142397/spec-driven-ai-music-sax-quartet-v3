@@ -1,89 +1,128 @@
 # spec-driven-ai-music-sax-quartet-v3
 
-AI音楽の仕様駆動開発（Spec v3.0 / v3.1）として、**サックス4重奏の各パートを個別に生成 → ローカルでWAVからMIDI変換 → 世界樹（Sekaiju）で1つのSMF Format 1に統合**する実験・制作リポジトリです。
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Audio: MP3](https://img.shields.io/badge/Audio-MP3-blue.svg)](#検証音源フリー音源-mp3-ダウンロード)
+[![Engine: Google Flow Music](https://img.shields.io/badge/Engine-Google%20Flow%20Music%20(Lyria%204)-green.svg)](#黄金の2段階パイプライン純粋なサックス四重奏の作り方)
 
-## 目的・アプローチ
-従来の1曲丸ごと生成ではなく、**テンポ・拍子・小節数・キー・コード進行を完全に固定した共通仕様**のもとで、ソプラノ／アルト／テナー／バリトンの4パートをそれぞれソロ（伴奏なし・モノフォニック）で生成し、後から1つの楽譜（MIDI）に統合することで、再現性と編集性を高めます。
+[日本語](./README.md) | [English](./README.en.md)
 
-## 音声ファイルの運用方針
-* **ローカル変換用（WAV）**: 無圧縮で変換精度を高めるため、Spotify Basic Pitch での MIDI 変換には **WAV** を使用します（`.gitignore` により GitHub へはアップロードしません）。
-* **GitHub 公開・試聴用（MP3）**: リポジトリ容量を軽量に保ち、ブラウザ上で手軽に確認できるよう、公開用音源は **MP3** で配置します。
+Google Flow Music（Lyria 4）を用いた **「純粋なサックス四重奏の効率的な生成手法」** および **「AI音楽生成（完成音源）とDTM（MIDI楽譜）の最適な役割分担」** を実証・記録した仕様駆動型AI音楽制作プロジェクトです。
 
-## 楽曲仕様（Spec v3.1）
-| 項目 | 設定値 |
-| :--- | :--- |
-| ジャンル / 雰囲気 | Smooth Jazz / Warm Saxophone Quartet（伴奏なし・ソロ録音） |
-| テンポ | 100 BPM |
-| 拍子 | 4/4 |
-| 小節数 | 8小節 |
-| キー（実音 / Concert Pitch） | C Major |
-| コード進行（2小節ずつ） | `\| Cmaj7 \| Cmaj7 \| Am7 \| Am7 \| Dm7 \| Dm7 \| G7 \| G7 \|` |
+---
 
-## 使用ツール・ワークフロー
-1. **仕様・プロンプト設計:** Gemini
-2. **パート別音源生成:** Google Flow Music（ブラウザ版）
-   - 各パート（ソプラノ／アルト／テナー／バリトン）を個別に生成
-   - 変換用の **WAV** と公開用の **MP3** を `audio/` に保存（WAVはローカル保管のみ）
-3. **MIDI変換:** Spotify Basic Pitch（ブラウザ版）
-   - ローカルの **WAV** ファイルを使用して各パートをモノフォニックMIDI（`.mid`）に変換し、`midi/` に保存
-4. **4トラック統合・検証:** 自動統合スクリプト ＋ 世界樹（Sekaiju）
-   - `scripts/merge-sax-quartet.js` で SMF Format 1 に統合し、世界樹で最終確認・再生
+## 🎯 プロジェクトの目的
 
-## トラック割り当て（GM音色）
-| Track | Ch | パート名 | GM Program | Volume (CC#7) | Pan (CC#10) | 想定音域 (実音) |
-| :---: | :---: | :--- | :---: | :---: | :---: | :--- |
-| 0 | - | Conductor (Tempo/Time) | - | - | - | - |
-| 1 | 1 | Soprano Sax | `64` | `105` | `54`（やや左） | `C5` 〜 `G6` |
-| 2 | 2 | Alto Sax | `65` | `98` | `74`（やや右） | `G4` 〜 `C6` |
-| 3 | 3 | Tenor Sax | `66` | `95` | `40`（左） | `C4` 〜 `G5` |
-| 4 | 4 | Baritone Sax | `67` | `100` | `88`（右） | `C2` 〜 `G3` |
+生成AIで「純粋なアコースティック・サックス四重奏」を作ろうとすると、デフォルトでドラム・ベース・ピアノが混入しやすいという課題があります。一方で、完成したサックス四重奏のWAV音源をクリーンな4パートのMIDI楽譜に逆変換することは、倍音（高調波）の干渉により技術的に極めて困難な逆問題となります。
 
-## 自動MIDI統合スクリプト（`scripts/merge-sax-quartet.js`）
-外部ライブラリ不要（Node.js 標準モジュール `fs`, `path` のみ）で動作する、4パート統合用のスタンドアロン・スクリプトです。
+本リポジトリでは以下を実証・記録しています。
 
-### 主な処理仕様（Merge Spec v1.0 準拠）
-- **入力**: `midi/` 内の `soprano.mid`, `alto.mid`, `tenor.mid`, `baritone.mid`
-- **ノイズ除去**: 長さ `60 ticks`（1/32音符）未満・ベロシティ `30` 未満の極短/弱小ノートを削除
-- **ピッチベンド削除**: Basic Pitch 由来のピッチベンド（`0xE0`）をすべて除外
-- **頭揃え・長さ調整**: 各パートの最初のノートを **1小節目1拍目（`1:1:000`）** に揃え、**8小節（`15360 ticks`）** でカット
-- **自動割り当てイベント付与**:
-  - Track 0: `Conductor` / **GM System On** / テンポ `100 BPM` / 拍子 `4/4` / 調号 `C Major`
-  - Track 1〜4: トラック名・MIDIチャンネル・GM音色（`64`〜`67`）・Volume（`CC#7`）・Pan（`CC#10`）を先頭に挿入
-- **出力**: `midi/sax-quartet-v3.1-merged.mid`（**SMF Format 1 / 480 TPQN**）
+1. **黄金の2段階パイプライン**：作曲（一発生成）と編曲（不要楽器の除去）を分離したサックス四重奏生成手法
+2. **タイムスタンプ（秒数指定）プロンプト仕様**：80年代シティポップを一発生成する構成制御
+3. **音響学的・無線工学的な考察**：WAV → MIDI 逆変換の限界と、DTMとの現実的な役割分担
 
-### 使い方
-```powershell
-node .\scripts\merge-sax-quartet.js
+---
 
-```
+## 🎧 検証音源（フリー音源 MP3 ダウンロード）
 
-> 出力された `sax-quartet-v3.1-merged.mid` を世界樹（Sekaiju）で開くと、Track 0〜4 のパート名・音色・音量・パンが自動で割り当てられた状態で表示されます。
+「一発生成」と「2段階編曲パイプライン」の比較検証音源、および得意分野（ボーカル入り80年代シティポップ）の実証音源です。Windows 11 環境などでも直感的に扱いやすいよう、`music/` フォルダにMP3形式で格納しています。
 
-## 検証チェックリスト（Spec v3.1）
+| # | 曲名 / 内容 | 生成手法・特徴 | ダウンロード |
+| :--- | :--- | :--- | :--- |
+| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | タイムスタンプ指定による一発生成（ドラム・ピアノ・ベース入り） | [Download MP3](./music/01-city-twilight-step1-with-rhythm.mp3) |
+| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | 編集コマンド（`Remove ... Keep only ...`）で伴奏を除去した純粋なサックス四重奏 | [Download MP3](./music/02-city-twilight-step2-pure-sax-quartet.mp3) |
+| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | 得意分野の実証：一発生成による80年代シティポップ（爽やかな男性ボーカル＋バンド編成） | [Download MP3](./music/03-coastal-drive-80s-citypop-vocal.mp3) |
 
-* [ ] Google Flow Music で4パート（ソプラノ／アルト／テナー／バリトン）を生成し、`audio/` に変換用 WAV と公開用 MP3 を保存した
-* [ ] 各パートの WAV を Spotify Basic Pitch（ブラウザ版）で変換し、`midi/` に保存した（極短のゴミ音が少ないことを確認）
-* [ ] ゴミ音が多い場合は **Minimum Note Length** と **Note Segmentation** を調整して再出力した
-* [ ] `node .\scripts\merge-sax-quartet.js` を実行し、`midi/sax-quartet-v3.1-merged.mid` を生成した
-* [ ] 世界樹（Sekaiju）で開き、Track 0〜4 の自動割り当て・8小節のハーモニー・テンポ同期を確認した
+---
 
-## ディレクトリ構成
+## 📁 ディレクトリ構成
 
 ```text
 spec-driven-ai-music-sax-quartet-v3/
-├── README.md                  # 本ファイル（楽曲仕様・ワークフロー・スクリプト解説・検証リスト）
-├── .gitignore                 # WAV等の大容量無圧縮音声のみ除外（MP3は管理対象）
-├── prompts/
-│   └── sax-quartet-v3.1.md    # 各パート用プロンプト仕様（Spec v3.1）
-├── scripts/
-│   └── merge-sax-quartet.js   # 自動MIDI統合スクリプト（Node.js標準のみ）
-├── audio/                     # 公開用MP3ファイル（ローカルのWAVはGit管理外）
-└── midi/                      # 個別変換MIDI ＋ 統合後のSMF Format 1
+├── LICENSE
+├── README.md
+├── README.en.md
+└── music/
+    ├── 01-city-twilight-step1-with-rhythm.mp3
+    ├── 02-city-twilight-step2-pure-sax-quartet.mp3
+    └── 03-coastal-drive-80s-citypop-vocal.mp3
 
 ```
 
-## ライセンス
+---
 
-MIT License
+## 🛠️ 黄金の2段階パイプライン（純粋なサックス四重奏の作り方）
+
+最初から「サックス4本のみ」を要求するとリズム隊が混入しやすいため、**「作曲（全体構成）」と「編曲（楽器の抽出）」** を2段階に分けます。
+
+1. **Step 1：全体構成の作曲（一発生成）**
+* タイムスタンプ（秒数指定）プロンプトで、イントロ・テーマ・ソロ・アウトロの骨格を先に生成します。
+
+
+2. **Step 2：編曲（不要楽器の除去と抽出）**
+* 生成されたトラックに対し、以下の編集コマンドを実行します。
+
+
+
+```text
+Remove all drums, percussion, piano, keyboards, and bass. Keep only the four saxophones (soprano, alto, tenor, and baritone saxophones) as a pure acoustic chamber saxophone quartet.
+
+```
+
+> **Tip:** クレジット消費なし（`No credits used`）でA/Bの2パターンが提示された場合は、両方ダウンロードして「音の分離の良さ（タイトさ）」と「響きの温かみ（チェンバー感）」を用途に応じて使い分けるのが効果的です。
+
+---
+
+## 🌊 得意分野の実証：80年代シティポップ（一発生成）
+
+Google Flow Music は、**ピアノ／エレピ＋パーカッション（ドラム）＋ベース＋ギター＋サックス＋ボーカル** のように、各パートの周波数帯と役割が自然に棲み分けできる王道のバンド編成で圧倒的な完成度を発揮します。
+
+**Coastal Drive** で使用した仕様プロンプト（抜粋）：
+
+```text
+Style: 1980s Japanese City Pop, bright coastal seaside drive vibe, breezy summer mood, crisp studio production with warm analog sheen.
+Vocal: Clear, refreshing, and smooth Japanese-style male vocal, upbeat and melodic, sitting cleanly in the center of the mix.
+Instrumentation: Electric piano (Fender Rhodes style) with sparkling chords, tight funky clean guitar cutting, bouncy slap bass, crisp 80s drums and light percussion (shaker/conga), and a bright, lyrical tenor saxophone playing fills and an expressive solo.
+Timing: Strict 116 BPM, 4/4 time signature, full length about 3 minutes 15 seconds.
+Key: E Major / C# Minor sunny nostalgic progression (classic 80s Odo/Marunouchi-style jazz-pop harmony).
+
+Section-by-section Arrangement Spec:
+ Intro (8 bars): Sparkling electric piano, light percussion, clean guitar, bouncy bass, and tenor sax hook.
+ Verse 1 (16 bars): Refreshing male vocal enters.
+ Pre-Chorus (8 bars): Building chords with subtle tenor sax counter-melodies.
+ Chorus (16 bars): Full bright 80s city pop energy with soaring male vocal hook.
+ Instrumental Break - Tenor Sax Solo (16 bars): Tenor saxophone takes center stage for an expressive melodic solo.
+ Final Chorus (16 bars): Male vocal returns with joyful sax fills.
+ Outro (Fade out): Gradually fades out on the coastal highway groove.
+
+```
+
+---
+
+## 🔬 技術的考察：WAV → MIDI 逆変換の限界（新スプリアス問題とのアナロジー）
+
+サックス四重奏の完成音源（WAV）から MIDI 楽譜へ変換する「逆問題」は、**無線工学における新スプリアス問題（高調波・不要発射）** と全く同じ物理構造を持っています。
+
+* **バリトン** ＝ ベースクロック／キャリア（リズムと低域の土台）
+* **テナー** ＝ 基本波（$f_0$：中域の芯）
+* **アルト／ソプラノ** ＝ 高調波（$2f_0$ や 3度・5度の上声部）
+
+実際のサックス（リード楽器）は純粋な正弦波ではなく強力な第2・第3高調波を発生させるため、4本の帯域が完全にオーバーラップします。FFTベースの音声解析ツールでは「上声部の基音」と「下声部の倍音（スプリアス）」を分離することが原理的に困難です。
+
+### 本プロジェクトの最終方針
+
+| 目的 | 使用するアプローチ・ツール | 理由 |
+| --- | --- | --- |
+| **完成音源（MP3/WAV）の制作** | **Google Flow Music（Lyria 4）** | 豊かな倍音の混ざり合い（音響）を1発生成／2段階編曲でそのまま作品化できるため |
+| **正確な MIDI 楽譜（SMF）の制作** | **DTM（順問題：打ち込み / Node.js 等）** | 仕様書（キー・コード・音域）から直接基本波のノートデータを生成することで、スプリアス（ゴミ音）ゼロを実現するため |
+
+---
+
+## 📝 ライセンス / License
+
+This repository and its documentation are licensed under the [MIT License](https://www.google.com/search?q=./LICENSE).
+
+Copyright (c) 2026 Yoshiaki Koizumi (JA142397).
+
+*(AI生成音源の取り扱いは生成元サービスの利用規約に準拠します。)*
 
 ```
