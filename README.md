@@ -1,8 +1,8 @@
 # spec-driven-ai-music-sax-quartet-v3
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Audio: MP3](https://img.shields.io/badge/Audio-MP3-blue.svg)](#検証音源フリー音源-mp3-ダウンロード)
-[![Engine: Google Flow Music](https://img.shields.io/badge/Engine-Google%20Flow%20Music%20(Lyria%204)-green.svg)](#黄金の2段階パイプライン純粋なサックス四重奏の作り方)
+[![Audio: MP3](https://img.shields.io/badge/Audio-MP3-blue.svg)](#-検証音源フリー音源-mp3-ダウンロード)
+[![Engine: Google Flow Music](https://img.shields.io/badge/Engine-Google%20Flow%20Music%20(Lyria%204)-green.svg)](#-黄金の2段階パイプライン純粋なサックス四重奏の作り方)
 
 [日本語](./README.md) | [English](./README.en.md)
 
@@ -41,10 +41,12 @@ spec-driven-ai-music-sax-quartet-v3/
 ├── LICENSE
 ├── README.md
 ├── README.en.md
+├── lyrics/
+│   └── lyrics.md
 └── music/
-    ├── 01-city-twilight-step1-with-rhythm.mp3
-    ├── 02-city-twilight-step2-pure-sax-quartet.mp3
-    └── 03-coastal-drive-80s-citypop-vocal.mp3
+    ├── city-twilight-step1-with-rhythm.mp3
+    ├── city-twilight-step2-pure-sax-quartet.mp3
+    └── coastal-drive-80s-citypop-vocal.mp3
 
 ```
 
@@ -117,12 +119,21 @@ Section-by-section Arrangement Spec:
 
 ---
 
-## 📝 ライセンス / License
+## 🎵 BGM / Audio Assets（音源・著作権・利用条件について）
 
-This repository and its documentation are licensed under the [MIT License](https://www.google.com/search?q=./LICENSE).
+本リポジトリに含まれる音声ファイル（`.mp3`）は、Googleの音楽生成AI（Lyria）を使用して生成したオリジナル音源です。
 
-Copyright (c) 2026 Yoshiaki Koizumi (JA142397).
+* **ライセンス / 利用条件**: フリー音源として公開しています。個人・商用を問わず、ダウンロード、再生、動画やソフトウェアへの組み込みなど自由にご利用いただけます（クレジット表記は任意です）。
+* **AI生成物に関する注記**: 本音源はAIによって生成されたものであり、公開者は著作権を主張しません。また、Googleの電子透かし技術（SynthID）が含まれている場合があります。
+* **免責事項**: 本音源は現状のまま（AS-IS）提供されます。既存の楽曲との偶発的な類似や、本音源の利用によって生じたいかなる損害・トラブルについても、公開者は一切の責任を負いません。利用者ご自身の責任においてご使用ください。
+* [city-twilight-step1-with-rhythm.mp3](https://www.google.com/search?q=./music/city-twilight-step1-with-rhythm.mp3)
+* [city-twilight-step2-pure-sax-quartet.mp3](https://www.google.com/search?q=./music/city-twilight-step2-pure-sax-quartet.mp3)
+* [coastal-drive-80s-citypop-vocal.mp3](https://www.google.com/search?q=./music/coastal-drive-80s-citypop-vocal.mp3)
 
-*(AI生成音源の取り扱いは生成元サービスの利用規約に準拠します。)*
+---
 
-```
+## 📝 ドキュメントライセンス / Documentation License
+
+本リポジトリ内のドキュメント・仕様書は [MIT License](https://www.google.com/search?q=./LICENSE) のもとで公開しています。
+
+Copyright (c) 2026 Yoshiaki Koizumi (JA142397)

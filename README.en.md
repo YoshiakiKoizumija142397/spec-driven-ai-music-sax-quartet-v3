@@ -1,8 +1,8 @@
 # spec-driven-ai-music-sax-quartet-v3
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Audio: MP3](https://img.shields.io/badge/Audio-MP3-blue.svg)](#demo-tracks)
-[![Engine: Google Flow Music](https://img.shields.io/badge/Engine-Google%20Flow%20Music%20(Lyria%204)-green.svg)](#the-two-stage-pipeline)
+[![Audio: MP3](https://img.shields.io/badge/Audio-MP3-blue.svg)](#-demo-tracks)
+[![Engine: Google Flow Music](https://img.shields.io/badge/Engine-Google%20Flow%20Music%20(Lyria%204)-green.svg)](#-the-two-stage-pipeline-pure-saxophone-quartet)
 
 [日本語](./README.md) | [English](./README.en.md)
 
@@ -41,10 +41,12 @@ spec-driven-ai-music-sax-quartet-v3/
 ├── LICENSE
 ├── README.md
 ├── README.en.md
+├── lyrics/
+│   └── lyrics.md
 └── music/
-    ├── 01-city-twilight-step1-with-rhythm.mp3
-    ├── 02-city-twilight-step2-pure-sax-quartet.mp3
-    └── 03-coastal-drive-80s-citypop-vocal.mp3
+    ├── city-twilight-step1-with-rhythm.mp3
+    ├── city-twilight-step2-pure-sax-quartet.mp3
+    └── coastal-drive-80s-citypop-vocal.mp3
 
 ```
 
@@ -111,12 +113,23 @@ Because reed instruments generate strong 2nd and 3rd harmonics rather than pure 
 
 ---
 
-## 📝 License
+## 🎵 Audio Assets
 
-This repository and its documentation are licensed under the [MIT License](https://www.google.com/search?q=./LICENSE).
+The audio files (`.mp3`) included in this repository were generated using Google's music generation AI (Lyria).
+
+* **Terms of Use**: Released as royalty-free audio. You are free to download, play, and use these files in personal or commercial projects (attribution is optional).
+* **AI Generation Notice**: These tracks are AI-generated, and the publisher claims no copyright over them. They may contain Google's SynthID audio watermark.
+* **Disclaimer**: These audio files are provided "AS IS", without warranty of any kind. The publisher assumes no responsibility or liability for any accidental similarity to existing copyrighted works or any damages arising from the use of these files. Use at your own risk.
+* [city-twilight-step1-with-rhythm.mp3](https://www.google.com/search?q=./music/city-twilight-step1-with-rhythm.mp3)
+* [city-twilight-step2-pure-sax-quartet.mp3](https://www.google.com/search?q=./music/city-twilight-step2-pure-sax-quartet.mp3)
+* [coastal-drive-80s-citypop-vocal.mp3](https://www.google.com/search?q=./music/coastal-drive-80s-citypop-vocal.mp3)
+
+---
+
+## 📝 Documentation License
+
+The documentation and specifications in this repository are licensed under the [MIT License](https://www.google.com/search?q=./LICENSE).
 
 Copyright (c) 2026 Yoshiaki Koizumi (JA142397).
-
-*(AI-generated audio tracks are subject to the terms of service of the originating generation platform.)*
 
 ```
