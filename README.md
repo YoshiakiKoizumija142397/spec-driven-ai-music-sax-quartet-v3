@@ -28,9 +28,9 @@ Google Flow Music（Lyria 4）を用いた **「純粋なサックス四重奏�
 
 | # | 曲名 / 内容 | 生成手法・特徴 | ダウンロード |
 | :--- | :--- | :--- | :--- |
-| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | タイムスタンプ指定による一発生成（ドラム・ピアノ・ベース入り） | [Download MP3](./music/city-twilight-step1-with-rhythm.mp3) |
-| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | 編集コマンド（`Remove ... Keep only ...`）で伴奏を除去した純粋なサックス四重奏 | [Download MP3](./music/city-twilight-step2-pure-sax-quartet.mp3) |
-| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | 得意分野の実証：一発生成による80年代シティポップ（爽やかな男性ボーカル＋バンド編成） | [Download MP3](./music/coastal-drive-80s-citypop-vocal.mp3) |
+| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | タイムスタンプ指定による一発生成（ドラム・ピアノ・ベース入り） | [Download MP3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step1-with-rhythm.mp3) |
+| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | 編集コマンド（`Remove ... Keep only ...`）で伴奏を除去した純粋なサックス四重奏 | [Download MP3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step2-pure-sax-quartet.mp3) |
+| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | 得意分野の実証：一発生成による80年代シティポップ（爽やかな男性ボーカル＋バンド編成） | [Download MP3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/coastal-drive-80s-citypop-vocal.mp3) |
 
 ---
 
@@ -126,9 +126,9 @@ Section-by-section Arrangement Spec:
 * **ライセンス / 利用条件**: フリー音源として公開しています。個人・商用を問わず、ダウンロード、再生、動画やソフトウェアへの組み込みなど自由にご利用いただけます（クレジット表記は任意です）。
 * **AI生成物に関する注記**: 本音源はAIによって生成されたものであり、公開者は著作権を主張しません。また、Googleの電子透かし技術（SynthID）が含まれている場合があります。
 * **免責事項**: 本音源は現状のまま（AS-IS）提供されます。既存の楽曲との偶発的な類似や、本音源の利用によって生じたいかなる損害・トラブルについても、公開者は一切の責任を負いません。利用者ご自身の責任においてご使用ください。
-* [city-twilight-step1-with-rhythm.mp3](https://www.google.com/search?q=./music/city-twilight-step1-with-rhythm.mp3)
-* [city-twilight-step2-pure-sax-quartet.mp3](https://www.google.com/search?q=./music/city-twilight-step2-pure-sax-quartet.mp3)
-* [coastal-drive-80s-citypop-vocal.mp3](https://www.google.com/search?q=./music/coastal-drive-80s-citypop-vocal.mp3)
+* [city-twilight-step1-with-rhythm.mp3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step1-with-rhythm.mp3)
+* [city-twilight-step2-pure-sax-quartet.mp3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step2-pure-sax-quartet.mp3)
+* [coastal-drive-80s-citypop-vocal.mp3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/coastal-drive-80s-citypop-vocal.mp3)
 
 ---
 

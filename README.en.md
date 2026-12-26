@@ -28,9 +28,9 @@ Free MP3 demonstration tracks are stored in the `music/` directory for easy play
 
 | # | Track Title | Method / Description | Download |
 | :--- | :--- | :--- | :--- |
-| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | One-shot timestamp generation (includes drums, piano, and bass) | [Download MP3](./music/city-twilight-step1-with-rhythm.mp3) |
-| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | Two-stage arrangement removing rhythm instruments (`Remove ... Keep only ...`) | [Download MP3](./music/city-twilight-step2-pure-sax-quartet.mp3) |
-| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | One-shot showcase: 80s Japanese City Pop (male vocal + full band + tenor sax solo) | [Download MP3](./music/coastal-drive-80s-citypop-vocal.mp3) |
+| 01 | **City Twilight (Step 1: Default Jazz Band Mix)** | One-shot timestamp generation (includes drums, piano, and bass) | [Download MP3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step1-with-rhythm.mp3) |
+| 02 | **City Twilight (Step 2: Pure Saxophone Quartet Arr.)** | Two-stage arrangement removing rhythm instruments (`Remove ... Keep only ...`) | [Download MP3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step2-pure-sax-quartet.mp3) |
+| 03 | **Coastal Drive (80s City Pop - Male Vocal)** | One-shot showcase: 80s Japanese City Pop (male vocal + full band + tenor sax solo) | [Download MP3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/coastal-drive-80s-citypop-vocal.mp3) |
 
 ---
 
@@ -120,9 +120,9 @@ The audio files (`.mp3`) included in this repository were generated using Google
 * **Terms of Use**: Released as royalty-free audio. You are free to download, play, and use these files in personal or commercial projects (attribution is optional).
 * **AI Generation Notice**: These tracks are AI-generated, and the publisher claims no copyright over them. They may contain Google's SynthID audio watermark.
 * **Disclaimer**: These audio files are provided "AS IS", without warranty of any kind. The publisher assumes no responsibility or liability for any accidental similarity to existing copyrighted works or any damages arising from the use of these files. Use at your own risk.
-* [city-twilight-step1-with-rhythm.mp3](https://www.google.com/search?q=./music/city-twilight-step1-with-rhythm.mp3)
-* [city-twilight-step2-pure-sax-quartet.mp3](https://www.google.com/search?q=./music/city-twilight-step2-pure-sax-quartet.mp3)
-* [coastal-drive-80s-citypop-vocal.mp3](https://www.google.com/search?q=./music/coastal-drive-80s-citypop-vocal.mp3)
+* [city-twilight-step1-with-rhythm.mp3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step1-with-rhythm.mp3)
+* [city-twilight-step2-pure-sax-quartet.mp3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/city-twilight-step2-pure-sax-quartet.mp3)
+* [coastal-drive-80s-citypop-vocal.mp3](https://github.com/YoshiakiKoizumija142397/spec-driven-ai-music-sax-quartet-v3/blob/main/music/coastal-drive-80s-citypop-vocal.mp3)
 
 ---
 
@@ -130,6 +130,4 @@ The audio files (`.mp3`) included in this repository were generated using Google
 
 The documentation and specifications in this repository are licensed under the [MIT License](https://www.google.com/search?q=./LICENSE).
 
-Copyright (c) 2026 Yoshiaki Koizumi (JA142397).
-
-```
+Copyright (c) 2026 Yoshiaki Koizumi (JA142397)
