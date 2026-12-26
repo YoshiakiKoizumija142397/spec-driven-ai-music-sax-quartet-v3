@@ -1,0 +1,24 @@
+---
+
+### 2. `.gitignore`
+
+```gitignore
+# --- 無圧縮の大容量音声ファイルのみ除外（MP3は管理対象） ---
+*.wav
+*.WAV
+*.flac
+
+# --- 世界樹・DAWの一時ファイル・バックアップ ---
+*.bak
+*.tmp
+*.skj~
+
+# --- OS・エディタ関連 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+
+# --- Visual Studio 作業フォルダ ---
+.vs/
