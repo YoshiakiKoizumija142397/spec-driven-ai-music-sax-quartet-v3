@@ -6,60 +6,62 @@
 
 [日本語](README.md) | **English**
 
-A specification-driven AI music project using Google Flow Music to explore **saxophone quartet generation and arrangement** and **time-segmented generation of 1980s-style City Pop**. It records not only successful outputs but also unwanted instrumentation, the unfinished MIDI score objective, and verification limitations.
+A specification-driven AI music project using Google Flow Music to explore **saxophone quartet generation and editing** and **1980s-style City Pop production with time-segmented arrangement instructions**. The record covers successes, unwanted instruments, the unfinished MIDI-score goal, measurements, and unverified claims.
 
-> **Scope of evidence:** Descriptions of the musical content reflect the creator's listening and experiment reports. The published audio has not been independently analyzed to verify instrumentation or musical structure.
+> **Evidence scope:** Descriptions of the musical output are based on the creator's listening and experiment reports. The published recordings have not yet undergone independent acoustic analysis.
 
 ## 🎯 Goals and production approach
 
 - Specify instrumentation, tempo, meter, key, structure, and instrument roles over time in natural language.
-- Compare generated output with the specification, then revise the arrangement instructions where needed.
-- Evaluate **finished audio production** (WAV → published MP3) separately from **editable score production** (MIDI/SMF).
-- Record measurable results numerically and clearly distinguish untested claims.
+- Compare outputs with requirements and revise editing prompts where needed.
+- Distinguish **finished audio production** (WAV → published MP3) from **editable score production** (MIDI/SMF).
+- Report measured values and distinguish inference from verified findings.
 
 ## 🎧 Reference audio (MP3)
 
-These files are intended to be hosted in the repository's `music/` directory. Use the links to play or download them.
+Public MP3 recordings are placed in the repository's `music/` directory. These are relative links within the same repository.
 
 | # | Recording | Role in the experiment | MP3 |
 |:--:|---|---|---|
-| 01 | **City Twilight: Step 1 (With Rhythm)** | Initial generation intended as a sax quartet; piano and percussion reportedly appeared | [Play / Download](music/city-twilight-step1-with-rhythm.mp3) |
-| 02 | **City Twilight: Step 2 (Pure Sax Quartet)** | Edited version requesting removal of accompaniment; the creator judged the instrumentation improved | [Play / Download](music/city-twilight-step2-pure-sax-quartet.mp3) |
-| 03 | **Coastal Drive (80s City Pop, Male Vocal)** | City Pop example generated with time-segmented arrangement instructions | [Play / Download](music/coastal-drive-80s-citypop-vocal.mp3) |
+| 01 | **City Twilight: Step 1 (With Rhythm)** | Initial generation intended as a quartet; piano and percussion reportedly appeared | [Play / Download](music/city-twilight-step1-with-rhythm.mp3) |
+| 02 | **City Twilight: Step 2 (Pure Sax Quartet)** | Edited to remove accompaniment; creator reported a more quartet-like sound | [Play / Download](music/city-twilight-step2-pure-sax-quartet.mp3) |
+| 03 | **Coastal Drive (80s City Pop, Male Vocal)** | City Pop example using time-segmented arrangement instructions | [Play / Download](music/coastal-drive-80s-citypop-vocal.mp3) |
 
-## 🛠️ Experiment A: Two-stage saxophone quartet production
+## 🛠️ Experiment A: Saxophone quartet generation and editing (single case)
 
-The original plan was to generate **four independent WAV recordings**, one each for soprano, alto, tenor, and baritone saxophone, convert each to MIDI, and merge the parts into a single SMF. **The first actual experiment, however, generated the full quartet at once**. Synchronized generation of four independent solo recordings was not demonstrated.
+The original concept was to generate **four independent WAV recordings** for soprano, alto, tenor, and baritone saxophones, convert each into MIDI, and merge the parts into one SMF. **The first actual attempt instead generated the entire quartet in one pass.** Synchronized generation of four independent solos was not demonstrated.
 
-### Step 1: Generate the overall arrangement
+### Step 1: Generate a full quartet arrangement
 
-Although a saxophone quartet was requested, the creator reported unwanted piano and percussion in the initial result. This was a case of **noncompliance with the requested instrumentation**.
+According to the creator, the initial output contained unwanted piano and percussion. It did not comply with the requested instrumentation.
+
+> **Missing reproducibility input:** The original Step 1 generation prompt has not been preserved in this README. The record cannot establish whether the unwanted instruments resulted from ambiguous instructions or model behavior.
 
 ### Step 2: Edit out unwanted instruments
 
-The following instruction was applied to the generated track:
+The following editing instruction was applied to the generated track:
 
 ```text
 Remove all drums, percussion, piano, keyboards, and bass. Keep only the four saxophones (soprano, alto, tenor, and baritone saxophones) as a pure acoustic chamber saxophone quartet.
 ```
 
-Based on the creator's listening assessment, the revised output achieved the intended saxophone quartet sound as a WAV recording, which was then converted to MP3. **The two-stage process describes an approach that worked in this reported experiment**, not a guaranteed result across prompts or generations.
+Based on the creator's listening assessment, the revised WAV had the intended saxophone quartet sound and was subsequently converted to MP3. **This two-stage procedure was useful in the reported case; repeatability across prompts and generations has not been established.**
 
-> If the editing interface offers multiple candidates, retain them for A/B comparison of unwanted instrument leakage, separation, warmth, and audible artifacts. Credit usage and the number of candidates depend on the service's actual interface and terms.
+> When the editing interface offers multiple candidates, retaining both for comparison of instrument leakage, separation, warmth, and artifacts may be useful. Candidate count and credit usage depend on the service's actual interface and terms.
 
 ### MIDI score status
 
-The original **four independent WAVs → individual MIDI files → merged SMF** workflow remains **unfinished**. Success in generating a quartet-like WAV must not be interpreted as successful production of an accurate four-part MIDI score.
+The original **four independent WAVs → individual MIDI files → merged SMF** workflow remains **unfinished**. Successful generation of quartet-like audio does not establish successful creation of an accurate four-part MIDI score.
 
 ## 🌊 Experiment B: 1980s City Pop, “Coastal Drive”
 
-Piano and percussion, unwanted in the quartet experiment, were intentionally incorporated into the City Pop arrangement. A saxophone quartet performance of “Take Five” viewed on YouTube inspired the idea of **arranging by time segment**; this does not imply an attempt to reproduce that composition's melody or structure.
+Piano and percussion, unwanted in the quartet experiment, were intentionally incorporated into the City Pop arrangement. A saxophone quartet performance of “Take Five” viewed on YouTube inspired the idea of **arranging by time segment**, not reproducing the existing composition's melody or structure.
 
 ### Musical specification
 
 | Parameter | Requested setting |
 |---|---|
-| Style | 1980s Japanese City Pop; bright coastal drive |
+| Style and setting | 1980s Japanese City Pop; bright coastal drive |
 | Vocal | Clear, refreshing male vocal |
 | Instruments | Electric piano, clean guitar, slap bass, drums, light percussion, tenor saxophone |
 | Tempo and meter | **116 BPM / 4/4** |
@@ -85,62 +87,92 @@ Section-by-section Arrangement Spec:
 [2:50-3:15] Outro (Fade out): Returns to the breezy intro groove with the tenor sax playing the main hook one last time, gradually fading out like a car driving down a sunlit coastal highway.
 ```
 
-> **Specification caveat:** The time ranges and bar counts are not fully consistent. At 116 BPM in 4/4, a bar lasts approximately 2.069 seconds, and 80 bars last approximately 165.517 seconds; the first six specified sections end at 170 seconds. The original prompt is preserved for reproducibility, not presented as a mathematically synchronized score.
+> **Specification inconsistency:** At 116 BPM in 4/4, one bar lasts approximately 2.06897 seconds. The first six sections total 80 bars (approximately 165.517 seconds), but their specified end time is 170 seconds. The original prompt is preserved for reproducibility. Future versions should derive timestamps from bar counts. For example, 94 bars would last about 194.483 seconds; this does **not** establish that the actual recording contains 94 bars.
 
-## 📏 Coastal Drive: Quantitative WAV duration check
+## 📏 Coastal Drive: Quantitative WAV header and duration verification
 
-On December 27, 2026, the creator used Windows 11 PowerShell to read the local `Coastal Drive.wav` and calculate duration from the WAV header's byte rate and the `data` chunk size.
+**Verification date: December 27, 2026.** The creator used Windows 11 PowerShell to read the local `Coastal Drive.wav` and inspect its RIFF/WAVE header and chunks.
 
-| Measurement | Result |
+### Audio format and measured values
+
+| Parameter | Measured or calculated result |
 |---|---:|
-| WAV file size | 38,611,576 bytes |
-| Target duration | 195.000000 seconds |
-| **Calculated duration** | **194.293333 seconds** |
-| Difference from target | **−0.706667 seconds** |
+| Total WAV file size | **38,611,576 bytes** |
+| RIFF size | 38,611,568 bytes |
+| Format Tag | **1 (PCM)** |
+| Channels | **2 (stereo)** |
+| Sample rate | **48,000 Hz** |
+| Bit depth | **16 bit** |
+| Byte Rate | **192,000 bytes/sec** |
+| Block Align | **4 bytes/frame** |
+| `data` chunk | **37,304,320 bytes** |
+| Total sample frames | **9,326,080** |
+| **Calculated duration** | **194.293333333… seconds** |
+| Target duration | 195 seconds |
+| Difference from target | **−0.706666667… seconds** |
 | Relative difference | **approximately 0.3624%** |
 | Google Flow Music display | 3:14 |
 
-Calculation: `|194.293333 − 195| / 195 × 100 ≈ 0.3624%`
+```text
+Byte Rate = 48,000 × 2 × (16 / 8) = 192,000 bytes/sec
+Sample Frames = 37,304,320 / 4 = 9,326,080
+Duration = 9,326,080 / 48,000 = 194.293333333... seconds
+Relative difference = |194.293333333... - 195| / 195 × 100 ≈ 0.3624%
+```
 
-This shows that **the overall duration of this one generated recording was close to its target**. The calculation assumes a conventional uncompressed PCM WAV structure; the format details and sample count have not yet been independently checked. **It does not verify the actual BPM, section boundaries, chord progression, or instruments present in the recording.**
+### RIFF chunk structure
+
+| Chunk ID | Data size (bytes) | Description / limitation |
+|---|---:|---|
+| `fmt ` | 16 | PCM format information |
+| `LIST` | 94 | Metadata area |
+| `data` | 37,304,320 | Audio samples |
+| `id3 ` | 1,294,133 | Metadata area |
+| `C2PA` | 12,959 | Potential provenance-related data |
+
+The difference between total file size and `data` size is **1,307,256 bytes**, accounted for by non-audio chunks, RIFF/chunk headers, and padding. A `C2PA` chunk was observed, but its content and signature validity have **not** been verified. **C2PA and SynthID are different technologies**; this inspection does not determine whether SynthID is present.
+
+**Verified:** WAV format fields, audio data size, sample frame count, and arithmetic consistency of the calculated duration. **Not verified:** actual 116 BPM, section onset times, chord progression, instrumentation, or musical quality. A close total duration alone does not demonstrate compliance with individual arrangement instructions.
 
 ## 🔬 Technical discussion: Converting mixed WAV audio to MIDI
 
-In a saxophone quartet mix, **each instrument has its own fundamental frequency and harmonic series**. If the fundamentals are `f₁, f₂, f₃, f₄`, components near `n × fᵢ` (`n = 1, 2, 3, ...`) may be present. Harmonics from one instrument can overlap the fundamental of another, making it difficult to assign notes and instruments using simple FFT peak detection alone.
+In a saxophone quartet mix, **each instrument has its own fundamental and harmonic series**. If the fundamentals are `f₁, f₂, f₃, f₄`, components near `n × fᵢ` (`n = 1, 2, 3, ...`) may be present. Harmonics from one instrument can overlap another instrument's fundamental, so simple FFT peak detection can misattribute notes and instruments. Saxophones also share similar spectral envelopes and attack characteristics, while simultaneous notes cause temporal and spectral masking.
 
-This can be compared **as an explanatory analogy** to distinguishing harmonics and frequency components in radio engineering. However, ordinary musical harmonics are not the same phenomenon as regulatory *spurious emissions*. Likewise, the limitations of basic FFT peak detection **do not establish that source separation or multi-pitch estimation is fundamentally impossible** with more advanced methods.
+Radio engineering offers **an explanatory analogy involving overlapping frequency components**. However, normal musical harmonics are not equivalent to regulatory *spurious emissions*. Difficulty with basic FFT separation does not mean that machine-learning source separation or multi-pitch estimation is fundamentally impossible. Nor should a linear mixture automatically be described as *intermodulation distortion*.
 
 | Goal | Recommended approach | Rationale |
 |---|---|---|
-| Finished audio (WAV/MP3) | Generate and arrange with Google Flow Music | Produce audio with timbre and performance expression |
-| Editable four-part MIDI (SMF) | Compose and validate note events directly in a DAW/DTM workflow | Explicit control over pitches, onset times, durations, and tracks |
-| Transcribe an existing mixed recording | Source separation + multi-pitch estimation + manual correction | Estimated notes require verification |
+| Finished audio (WAV/MP3) | Generate and arrange with Google Flow Music | Produce recordings with timbre and performance expression |
+| Editable four-part MIDI (SMF) | Direct note-event composition and validation in DAW/DTM | Explicit control over pitches, onsets, durations, and tracks |
+| Transcription of a mixed recording | Source separation + multi-pitch estimation + manual correction | Estimated notes require verification |
 
-Direct MIDI composition avoids transcription-induced false notes, but **does not automatically guarantee good orchestration or musical quality**.
+Direct MIDI composition avoids audio-transcription false notes but does not automatically guarantee correct orchestration or musical quality.
 
 ## ✅ Experimental results and verification status
 
 | Item | Status | Evidence / limitation |
 |---|---|---|
-| Full-mix WAV intended as a sax quartet | Attempted | Initial output reportedly included accompaniment |
-| Removal of unwanted instruments via editing prompt | Successful in creator's listening assessment | No independent audio analysis performed |
-| WAV → MP3 conversion | Completed | MP3 versions prepared for publication |
-| Four independently synchronized solo WAVs | Not demonstrated | Original plan only |
-| Finished four-part MIDI score | **Not achieved** | No validated four-part SMF completed |
-| Time-segmented City Pop prompt | Used | Original text reproduced above |
-| Coastal Drive total duration | Calculated | 194.293333 s; relative difference about 0.3624% |
-| Actual BPM, section boundaries, instrumentation | Not verified | Requires direct audio analysis |
-| Audio analysis by Edge Copilot | Unavailable in the tested setup | Page/player information was visible, but the audio waveform was not accessible |
+| Full-mix WAV intended as sax quartet | Attempted | Initial output reportedly contained accompaniment |
+| Editing out unwanted instruments | Successful by creator's listening assessment | No independent acoustic analysis |
+| WAV → MP3 | Completed | MP3 recordings prepared for publication |
+| Four independently synchronized solo WAVs | Not demonstrated | Original concept only |
+| Accurate four-part MIDI score | **Not achieved** | No validated four-part SMF completed |
+| Time-segmented City Pop prompt | Used | Verbatim prompt reproduced above |
+| Coastal Drive duration | **Calculated and cross-checked** | 194.293333333… s, relative difference about 0.3624% |
+| WAV format and chunks | **Inspected** | PCM 48 kHz/16 bit/2 ch; LIST, ID3, and C2PA observed |
+| Actual BPM, section boundaries, instruments | Not verified | Requires direct audio analysis |
+| Audio analysis by Edge Copilot | Unavailable in tested setup | Player display was accessible; audio waveform was not |
 
 ### Next verification steps
 
-1. Independently check WAV sample rate, channel count, and sample count to confirm the duration.
-2. Measure actual beat positions and compare them with **116 BPM**.
-3. Check section transitions, especially the requested **tenor sax solo at about 1:42**, by listening and waveform analysis.
-4. Repeat generation with the same prompt to study specification compliance and repeatability.
-5. If an accurate MIDI score is required, separately evaluate direct note-based composition and audio transcription workflows.
+1. Recover the original Step 1 prompt to document reproducible input conditions.
+2. Independently check the WAV format and duration with another tool if needed.
+3. Measure actual beat positions against **116 BPM**.
+4. Check section transitions, especially the requested **tenor sax solo around 1:42**, by listening and waveform analysis.
+5. Repeat generation with the same prompt to study repeatability.
+6. If an accurate MIDI score is needed, evaluate direct note-based DTM composition separately from audio transcription.
 
-## 📁 Directory structure (principal files referenced here)
+## 📁 Directory structure (principal files)
 
 ```text
 spec-driven-ai-music-sax-quartet-v3/
@@ -157,16 +189,16 @@ spec-driven-ai-music-sax-quartet-v3/
 
 ## 🎵 Audio assets, copyright, and usage conditions
 
-- The creator reports that the MP3 recordings in `music/` were produced using Google's music-generation service.
-- **The MIT License for documentation and source code is separate from the terms governing audio files.** Before redistributing or commercially using the audio, check the service terms applicable at generation time and any relevant third-party rights.
-- The creator does not intend to assert exclusive copyright in the AI-generated recordings; this does **not** waive third-party rights or override the service's conditions.
-- Audio may contain technologies such as SynthID watermarking; its presence has not been tested in this experiment.
-- Recordings are provided **AS IS**. Users should verify applicable conditions before reuse.
+- The creator reports that MP3 recordings in `music/` were produced using Google's music-generation service.
+- **The MIT License for documentation/source code is separate from audio usage conditions.** Before redistributing or commercially using recordings, check the terms applicable at generation time and relevant rights. The applicable terms version and review date have not been recorded.
+- The creator does not intend to assert exclusive copyright in the AI-generated recordings; this does not waive third-party rights or override service terms.
+- Audio may contain watermarking technologies such as SynthID, but their presence has not been verified.
+- Recordings are provided **AS IS**. Users should verify applicable conditions.
 
 **Recordings:** [Step 1](music/city-twilight-step1-with-rhythm.mp3) · [Step 2](music/city-twilight-step2-pure-sax-quartet.mp3) · [Coastal Drive](music/coastal-drive-80s-citypop-vocal.mp3)
 
 ## 📝 Documentation license
 
-Documentation and source code in this repository, to the extent the rights holder can license them, are distributed under the [MIT License](LICENSE). See the preceding section for the separate status of audio assets.
+Documentation and source code in this repository, insofar as the rights holder can license them, are distributed under the [MIT License](LICENSE). See the preceding section for the separate status of audio assets.
 
 Copyright (c) 2026 Yoshiaki Koizumi (JA142397)
